@@ -1,0 +1,54 @@
+<div class="container">
+  <h1>Transferência entre Benefícios</h1>
+
+  <div class="toast toast-erro" *ngIf="erro">{{ erro }}</div>
+  <div class="toast toast-sucesso" *ngIf="sucesso">{{ sucesso }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="transferir()" class="form">
+    <div class="field">
+      <label for="from">Origem *</label>
+      <div class="select-wrap">
+        <select id="from" formControlName="fromId">
+          <option [ngValue]="null" disabled>
+            {{ loadingBeneficios ? 'Carregando...' : 'Selecione...' }}
+          </option>
+          <option *ngFor="let b of beneficios" [ngValue]="b.id">
+            {{ b.nome }} — R$ {{ b.valor | number:'1.2-2' }}
+          </option>
+        </select>
+        <span class="spinner spinner-select" *ngIf="loadingBeneficios"></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="to">Destino *</label>
+      <div class="select-wrap">
+        <select id="to" formControlName="toId">
+          <option [ngValue]="null" disabled>
+            {{ loadingBeneficios ? 'Carregando...' : 'Selecione...' }}
+          </option>
+          <option *ngFor="let b of beneficios" [ngValue]="b.id">
+            {{ b.nome }} — R$ {{ b.valor | number:'1.2-2' }}
+          </option>
+        </select>
+        <span class="spinner spinner-select" *ngIf="loadingBeneficios"></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="amount">Valor a Transferir (R$) *</label>
+      <input id="amount" type="number" step="0.01" min="0.01" formControlName="amount" />
+    </div>
+
+    <p class="erro" *ngIf="form.hasError('sameId')">Origem e destino devem ser diferentes.</p>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"
+              [disabled]="form.invalid || transferindo || loadingBeneficios">
+        <span class="spinner spinner-sm" *ngIf="transferindo"></span>
+        <span>{{ transferindo ? 'Transferindo...' : 'Transferir' }}</span>
+      </button>
+      <a routerLink="/beneficios" class="btn btn-secondary">Voltar</a>
+    </div>
+  </form>
+</div>

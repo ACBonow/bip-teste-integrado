@@ -1,0 +1,4 @@
+com\example\ejb\BeneficioService.class
+com\example\ejb\BeneficioEjbService.class
+com\example\ejb\Beneficio.class
+com\example\ejb\BeneficioRepository.class

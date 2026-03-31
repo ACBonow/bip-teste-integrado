@@ -1,0 +1,9 @@
+com\example\backend\dto\ErrorResponse.class
+com\example\backend\dto\BeneficioResponse.class
+com\example\backend\dto\BeneficioRequest.class
+com\example\backend\BeneficioMapper.class
+com\example\backend\GlobalExceptionHandler.class
+com\example\backend\BackendApplication.class
+com\example\backend\BeneficioController.class
+com\example\backend\dto\TransferRequest.class
+com\example\backend\WebConfig.class
